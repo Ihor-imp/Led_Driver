@@ -14,7 +14,7 @@ void Led::on()
 {
     if (blinking)
     {
-        blinking = false;
+        stopBlink();
     }
     applyState(LedState::On);
 }
@@ -23,7 +23,7 @@ void Led::off()
 {
     if (blinking)
     {
-        blinking = false;
+        stopBlink();
     }
     applyState(LedState::Off);
 }
@@ -31,25 +31,25 @@ void Led::off()
 void Led::toggleState()
 {
     if (currentState == LedState::Off)
-        {
-            applyState(LedState::On);
-        }
-        else
-        {
-            applyState(LedState::Off);
-        }
+    {
+        applyState(LedState::On);
+    }
+    else
+    {
+        applyState(LedState::Off);
+    }
 }
 
 void Led::toggle()
 {
     if (blinking)
     {
-        blinking = false;
-       toggleState();
+        stopBlink();
+        toggleState();
     }
     else
     {
-       toggleState();
+        toggleState();
     }
 }
 
@@ -57,6 +57,11 @@ void Led::blink(uint32_t interval)
 {
     blinkTime = interval;
     blinking = true;
+}
+
+void Led::stopBlink()
+{
+    blinking = false;
 }
 
 void Led::update()
@@ -84,11 +89,44 @@ void Led::applyState(LedState state)
     }
 }
 
+void Led::setBrightness(uint8_t value)
+{
+    brightness = value;
+}
+
+void Led::increaseBrightness(uint8_t step)
+{
+    if (brightness + step > 255)
+    {
+        brightness = 255;
+    }
+    else
+    {
+        brightness += step;
+    }
+    analogWrite(PIN, brightness);
+
+    if (brightness > 0)
+    {
+        currentState = LedState::On;
+    }
+    else
+    {
+        currentState = LedState::Off;
+    }
+}
+
 bool Led::isOn()
 {
     return currentState == LedState::On;
 }
+
 bool Led::isOff()
 {
     return currentState == LedState::Off;
+}
+
+bool Led::isBlink()
+{
+    return blinking;
 }
