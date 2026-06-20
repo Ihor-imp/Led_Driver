@@ -1,19 +1,22 @@
 #include <Arduino.h>
-#include "Led.h"
+#include "led.h"
 
 Led led(12);
-Led led1(11);
 
 void setup()
 {
-  Serial.begin(9600);
+    Serial.begin(9600);
 
-  led.begin();
-  led.increaseBrightness(130);
-  led1.increaseBrightness(0);
+    led.begin();
 
-  Serial.println(led.isOn());
-  Serial.println(led1.isOn());
+    led.setBrightness(0);
+    Serial.println(led.isOff());
+
+    led.setBrightness(100);
+    Serial.println(led.isOn());
+
+    led.increaseBrightness(50);
+    Serial.println(led.isOn());
 }
 
 void loop()

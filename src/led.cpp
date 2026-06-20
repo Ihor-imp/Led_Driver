@@ -92,18 +92,6 @@ void Led::applyState(LedState state)
 void Led::setBrightness(uint8_t value)
 {
     brightness = value;
-}
-
-void Led::increaseBrightness(uint8_t step)
-{
-    if (brightness + step > 255)
-    {
-        brightness = 255;
-    }
-    else
-    {
-        brightness += step;
-    }
     analogWrite(PIN, brightness);
 
     if (brightness > 0)
@@ -113,6 +101,18 @@ void Led::increaseBrightness(uint8_t step)
     else
     {
         currentState = LedState::Off;
+    }
+}
+
+void Led::increaseBrightness(uint8_t step)
+{
+    if (brightness + step > 255)
+    {
+        setBrightness(255);
+    }
+    else
+    {
+        setBrightness(brightness + step);
     }
 }
 

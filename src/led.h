@@ -18,7 +18,6 @@ private:
     bool blinking = false;
 
     LedState currentState = LedState::Off;
-    LedState lastState = LedState::Off;
 
     void applyState(LedState state);
     void toggleState();
